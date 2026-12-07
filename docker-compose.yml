@@ -1,0 +1,13 @@
+# The Recallic server: memory API on localhost:8000, data in a named volume.
+#   docker compose up -d
+#   docker compose exec recallic python -m backend.tools.keys create --user my-chatbot --role service
+services:
+  recallic:
+    image: ghcr.io/recallic/recallic:latest
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - recallic-data:/data
+    restart: unless-stopped
+volumes:
+  recallic-data:
